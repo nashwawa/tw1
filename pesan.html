@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservasi Hotel Tawangmangu</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+
+    .form-container h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      color: #333;
+      text-align: center;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      display: block;
+      color: #444;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #3b82f6;
+      outline: none;
+      box-shadow: 0 0 4px rgba(59,130,246,0.5);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background: #3b82f6;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Reservasi Hotel Tawangmangu</h2>
+    <form>
+      <label for="nama">Nama Lengkap</label>
+      <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Masukkan email" required>
+
+      <label for="telepon">Nomor Telepon</label>
+      <input type="tel" id="telepon" placeholder="08xxxxxxxxxx" required>
+
+      <label for="checkin">Tanggal Check-in</label>
+      <input type="date" id="checkin" required>
+
+      <label for="checkout">Tanggal Check-out</label>
+      <input type="date" id="checkout" required>
+
+      <label for="tamu">Jumlah Tamu</label>
+      <select id="tamu">
+        <option value="1">1 Orang</option>
+        <option value="2">2 Orang</option>
+        <option value="3">3 Orang</option>
+        <option value="4">4 Orang</option>
+      </select>
+
+      <label for="kamar">Tipe Kamar</label>
+      <select id="kamar">
+        <option value="standard">Standard</option>
+        <option value="deluxe">Deluxe</option>
+        <option value="suite">Suite</option>
+      </select>
+
+      <a href="bayar.html" class="btn-submit" role="button">Pesan Sekarang</a>
+
+    </form>
+  </div>
+
+</body>
+</html>

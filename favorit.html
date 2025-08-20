@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorit Saya - Penginapan Tawangmangu</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fefefe 0%, #f9f7f1 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #f0c649;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .logo i {
+            color: #f1c40f;
+            margin-right: 10px;
+        }
+
+        .nav-items {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-items a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-items a:hover {
+            color: #f1c40f;
+        }
+
+        .page-title {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .page-title h1 {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .page-title p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        .filter-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #f1c40f;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: #f39c12;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #f1c40f;
+            color: white;
+        }
+
+        .sort-options {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .favorite-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .favorite-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .favorite-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .favorite-btn i {
+            color: #e74c3c;
+            font-size: 18px;
+        }
+
+        .favorite-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .price-tag {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: #f1c40f;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-header {
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .card-location {
+            color: #7f8c8d;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-features {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .feature i {
+            color: #f1c40f;
+            width: 16px;
+        }
+
+        .card-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #f1c40f;
+            font-size: 14px;
+        }
+
+        .rating-text {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #f1c40f;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #f39c12;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #f1c40f;
+            border: 2px solid #f1c40f;
+        }
+
+        .btn-secondary:hover {
+            background: #f1c40f;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #7f8c8d;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            color: #ecf0f1;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #95a5a6;
+        }
+
+        .empty-state p {
+            margin-bottom: 30px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .cta-btn {
+            background: #f1c40f;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            background: #f39c12;
+            transform: translateY(-2px);
+        }
+
+        .stats-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .stats-bar h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .stats-bar p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 15px 20px;
+            }
+            
+            .nav-items {
+                gap: 15px;
+            }
+            
+            .page-title h1 {
+                font-size: 24px;
+            }
+            
+            .favorites-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-options {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-mountain"></i>
+                TawangStay
+            </div>
+            <nav class="nav-items">
+                <a href="index.html"><i class="fas fa-home"></i> Beranda</a>
+                <a href="#"><i class="fas fa-search"></i> Cari</a>
+                <a href="#" style="color: #f1c40f;"><i class="fas fa-heart"></i> Favorit</a>
+                <a href="#"><i class="fas fa-user"></i> Profil</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-title">
+            <h1>Penginapan Favorit Saya</h1>
+            <p>Koleksi penginapan pilihan terbaik di kawasan Tawangmangu</p>
+        </div>
+
+        <div class="stats-bar">
+            <h3>7 Penginapan Tersimpan</h3>
+            <p>Total penginapan yang Anda simpan sebagai favorit</p>
+        </div>
+
+        <div class="filter-bar">
+            <div class="filter-options">
+                <button class="filter-btn active">Semua</button>
+                <button class="filter-btn">Villa</button>
+                <button class="filter-btn">Hotel</button>
+                <button class="filter-btn">Homestay</button>
+                <button class="filter-btn">Resort</button>
+            </div>
+            <div class="sort-options">
+                <span>Urutkan:</span>
+                <select>
+                    <option>Tanggal Ditambahkan</option>
+                    <option>Harga Terendah</option>
+                    <option>Harga Tertinggi</option>
+                    <option>Rating Tertinggi</option>
+                    <option>Nama A-Z</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="favorites-grid">
+            <div class="favorite-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&h=200&fit=crop" alt="Villa Cemara Indah">
+                    <button class="favorite-btn">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="price-tag">Rp 350.000/malam</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Villa Cemara Indah</h3>
+                        <div class="card-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Tawangmangu, Karanganyar
+                        </div>
+                    </div>
+                    <div class="card-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-text">4.8 (124 ulasan)</span>
+                    </div>
+                    <div class="card-features">
+                        <div class="feature">
+                            <i class="fas fa-bed"></i>
+                            <span>3 Kamar</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-bath"></i>
+                            <span>2 Kamar Mandi</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-car"></i>
+                            <span>Parkir</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-wifi"></i>
+                            <span>WiFi</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="#" class="btn btn-secondary">Detail</a>
+                        <a href="#" class="btn btn-primary">Pesan Sekarang</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="favorite-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=400&h=200&fit=crop" alt="Hotel Sarangan View">
+                    <button class="favorite-btn">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="price-tag">Rp 275.000/malam</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Hotel Sarangan View</h3>
+                        <div class="card-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Telaga Sarangan, Tawangmangu
+                        </div>
+                    </div>
+                    <div class="card-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-text">4.5 (89 ulasan)</span>
+                    </div>
+                    <div class="card-features">
+                        <div class="feature">
+                            <i class="fas fa-utensils"></i>
+                            <span>Restaurant</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-swimming-pool"></i>
+                            <span>Kolam Renang</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-spa"></i>
+                            <span>Spa</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-concierge-bell"></i>
+                            <span>Room Service</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="#" class="btn btn-secondary">Detail</a>
+                        <a href="#" class="btn btn-primary">Pesan Sekarang</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="favorite-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=200&fit=crop" alt="Homestay Sumber Jenon">
+                    <button class="favorite-btn">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="price-tag">Rp 185.000/malam</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Homestay Sumber Jenon</h3>
+                        <div class="card-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Jenon, Tawangmangu
+                        </div>
+                    </div>
+                    <div class="card-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-text">4.3 (67 ulasan)</span>
+                    </div>
+                    <div class="card-features">
+                        <div class="feature">
+                            <i class="fas fa-leaf"></i>
+                            <span>Pemandangan Alam</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-coffee"></i>
+                            <span>Sarapan</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-hiking"></i>
+                            <span>Jalur Hiking</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-campground"></i>
+                            <span>Area Camping</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="#" class="btn btn-secondary">Detail</a>
+                        <a href="#" class="btn btn-primary">Pesan Sekarang</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="favorite-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400&h=200&fit=crop" alt="Resort Grojogan Sewu">
+                    <button class="favorite-btn">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="price-tag">Rp 450.000/malam</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Resort Grojogan Sewu</h3>
+                        <div class="card-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Grojogan Sewu, Tawangmangu
+                        </div>
+                    </div>
+                    <div class="card-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-text">4.9 (156 ulasan)</span>
+                    </div>
+                    <div class="card-features">
+                        <div class="feature">
+                            <i class="fas fa-water"></i>
+                            <span>Dekat Air Terjun</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-hot-tub"></i>
+                            <span>Hot Spring</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-dumbbell"></i>
+                            <span>Gym</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-gamepad"></i>
+                            <span>Game Center</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="#" class="btn btn-secondary">Detail</a>
+                        <a href="#" class="btn btn-primary">Pesan Sekarang</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="favorite-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=400&h=200&fit=crop" alt="Villa Pinus Sejuk">
+                    <button class="favorite-btn">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="price-tag">Rp 320.000/malam</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Villa Pinus Sejuk</h3>
+                        <div class="card-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Hutan Pinus, Tawangmangu
+                        </div>
+                    </div>
+                    <div class="card-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-text">4.6 (98 ulasan)</span>
+                    </div>
+                    <div class="card-features">
+                        <div class="feature">
+                            <i class="fas fa-tree"></i>
+                            <span>Hutan Pinus</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-fire"></i>
+                            <span>BBQ Area</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-bicycle"></i>
+                            <span>Sepeda</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-camera"></i>
+                            <span>Spot Foto</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="#" class="btn btn-secondary">Detail</a>
+                        <a href="#" class="btn btn-primary">Pesan Sekarang</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="favorite-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=400&h=200&fit=crop" alt="Hotel Lawu Park">
+                    <button class="favorite-btn">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="price-tag">Rp 295.000/malam</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Hotel Lawu Park</h3>
+                        <div class="card-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Pusat Tawangmangu
+                        </div>
+                    </div>
+                    <div class="card-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-text">4.4 (112 ulasan)</span>
+                    </div>
+                    <div class="card-features">
+                        <div class="feature">
+                            <i class="fas fa-map-signs"></i>
+                            <span>Lokasi Strategis</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-store"></i>
+                            <span>Dekat Pusat Oleh-oleh</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-parking"></i>
+                            <span>Parkir Luas</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-bed"></i>
+                            <span>Family Room</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="#" class="btn btn-secondary">Detail</a>
+                        <a href="#" class="btn btn-primary">Pesan Sekarang</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Remove from favorites
+        document.querySelectorAll('.favorite-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if(confirm('Hapus dari favorit?')) {
+                    this.closest('.favorite-card').style.animation = 'fadeOut 0.5s ease forwards';
+                    setTimeout(() => {
+                        this.closest('.favorite-card').remove();
+                        updateStatsCount();
+                    }, 500);
+                }
+            });
+        });
+
+        function updateStatsCount() {
+            const count = document.querySelectorAll('.favorite-card').length;
+            document.querySelector('.stats-bar h3').textContent = `${count} Penginapan Tersimpan`;
+        }
+
+        // Add fade out animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: scale(1); }
+                to { opacity: 0; transform: scale(0.8); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

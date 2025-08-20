@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Booking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #fff;
+      color: #333;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #f0b429; /* soft yellow */
+    }
+
+    header nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #333;
+      font-size: 15px;
+    }
+
+    .search-bar {
+      background: #f9f9f9;
+      padding: 20px 40px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+    }
+
+    .search-bar input,
+    .search-bar select {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      flex: 1;
+    }
+
+    .search-bar button {
+      padding: 12px 25px;
+      background: #f0b429;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 20px;
+      padding: 20px 40px;
+    }
+
+    /* Sidebar */
+    .filters {
+      background: #fafafa;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 20px;
+      height: fit-content;
+    }
+
+    .filters h3 {
+      margin-top: 0;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .filters label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    /* Hotel List */
+    .hotel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hotel-card {
+      display: flex;
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: 0.2s ease;
+    }
+
+    .hotel-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .hotel-card img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .hotel-info {
+      flex: 1;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hotel-info h4 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .rating {
+      font-size: 14px;
+      color: #f0b429;
+      font-weight: bold;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #f0b429;
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      margin-top: 10px;
+      text-align: center;
+      width: fit-content;
+    }
+
+  </style>
+</head>
+<body>
+  
+  <header>
+    <div class="logo">TripBook</div>
+    <nav>
+      <a href="#">Hotels</a>
+      <a href="#">Flights</a>
+      <a href="#">Cars</a>
+      <a href="#">Tours</a>
+      <a href="#">Sign In</a>
+    </nav>
+  </header>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Destination">
+    <input type="date">
+    <input type="date">
+    <select>
+      <option>1 room, 2 adults</option>
+      <option>2 rooms, 4 adults</option>
+    </select>
+    <button>Search</button>
+  </div>
+
+  <main>
+    <!-- Sidebar -->
+    <aside class="filters">
+      <h3>Filters</h3>
+      <label><input type="checkbox"> Breakfast Included</label>
+      <label><input type="checkbox"> Free Cancellation</label>
+      <label><input type="checkbox"> 1 Double Bed</label>
+      <label><input type="checkbox"> 2 Beds</label>
+    </aside>
+
+    <!-- Hotels -->
+    <section class="hotel-list">
+      <div class="hotel-card">
+        <img src="https://picsum.photos/200/150?random=1" alt="Hotel">
+        <div class="hotel-info">
+          <div>
+            <h4>The Hive Hotel ★★★★</h4>
+            <p class="rating">4.5 Great (212 reviews)</p>
+            <p>Near Roma Termini Railway Station</p>
+          </div>
+          <div>
+            <p class="price">$143 / night</p>
+            <a href="detail_diri.html" class="btn">Check Availability</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <img src="https://picsum.photos/200/150?random=2" alt="Hotel">
+        <div class="hotel-info">
+          <div>
+            <h4>Best Western Plus ★★★★</h4>
+            <p class="rating">4.2 Very Good (86 reviews)</p>
+            <p>Near Roma Termini Railway Station</p>
+          </div>
+          <div>
+            <p class="price">$173 / night</p>
+            <a href="detail_diri.html" class="btn">Check Availability</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <img src="https://picsum.photos/200/150?random=3" alt="Hotel">
+        <div class="hotel-info">
+          <div>
+            <h4>Premier Hotel Royal ★★★★</h4>
+            <p class="rating">4.4 Excellent (100 reviews)</p>
+            <p>Near Roma Termini Railway Station</p>
+          </div>
+          <div>
+            <p class="price">$160 / night</p>
+            <a href="detail_diri.html" class="btn">Check Availability</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

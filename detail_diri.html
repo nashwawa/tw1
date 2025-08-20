@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail tentang Anda</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fafafa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .form-container {
+      width: 550px;
+      background: #ffffff;
+      padding: 30px 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-container h2 {
+      margin-bottom: 18px;
+      font-size: 22px;
+      color: #333;
+      border-bottom: 2px solid #ffe680;
+      padding-bottom: 8px;
+      text-align: center;
+    }
+
+    .form-group {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .form-group .field {
+      flex: 1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #444;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #ffd633;
+      box-shadow: 0 0 6px rgba(255, 214, 51, 0.4);
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      display: block;
+      text-align: center;
+      background: #ffd633;
+      color: #333;
+      text-decoration: none;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background 0.3s, transform 0.2s;
+      width: 90%;
+    }
+
+    .btn-submit:hover {
+      background: #ffcc00;
+      transform: translateY(-2px);
+    }
+
+    .note {
+      font-size: 12px;
+      color: #777;
+      margin: 12px 0 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Detail tentang Anda</h2>
+    <form>
+      <div class="form-group">
+        <div class="field">
+          <label>Nama Depan</label>
+          <input type="text" placeholder="Masukkan nama depan">
+        </div>
+        <div class="field">
+          <label>Nama Belakang</label>
+          <input type="text" placeholder="Masukkan nama belakang">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" placeholder="Masukkan email">
+        </div>
+        <div class="field">
+          <label>Konfirmasi Email</label>
+          <input type="email" placeholder="Konfirmasi email">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="field">
+          <label>Nomor Telepon</label>
+          <input type="text" placeholder="Masukkan nomor telepon">
+        </div>
+        <div class="field">
+          <label>Alamat</label>
+          <input type="text" placeholder="Masukkan alamat">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="field">
+          <label>Alamat (Baris Tambahan)</label>
+          <input type="text" placeholder="Opsional">
+        </div>
+        <div class="field">
+          <label>Kota</label>
+          <input type="text" placeholder="Masukkan kota">
+        </div>
+      </div>
+
+      <p class="note">Bantu kami memberikan sambutan hangat dan proses check-in tanpa gangguan pada saat Anda tiba.</p>
+
+      <div class="form-group">
+        <div class="field">
+          <label>Punya permintaan pribadi?</label>
+          <textarea placeholder="Tuliskan permintaan Anda"></textarea>
+        </div>
+      </div>
+
+      <a href="pesan.html" class="btn-submit">Lanjutkan</a>
+    </form>
+  </div>
+
+</body>
+</html>
