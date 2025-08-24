@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfirmasi Pembayaran | Villa Cemara Tawangmangu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: #2563eb;
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .confirmation-card {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .confirmation-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #10b981;
+            margin-bottom: 15px;
+        }
+
+        .confirmation-subtitle {
+            color: #6b7280;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .payment-info {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .info-section {
+            margin-bottom: 25px;
+        }
+
+        .info-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #2563eb;
+            padding-top: 15px;
+            margin-top: 10px;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        .info-label {
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .payment-method-selected {
+            background: #eff6ff;
+            border: 2px solid #2563eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .method-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .method-icon {
+            width: 50px;
+            height: 50px;
+            background: #2563eb;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .method-info h3 {
+            color: #1e293b;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .method-info p {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .bank-details {
+            background: white;
+            border-radius: 6px;
+            padding: 20px;
+            border: 1px solid #d1d5db;
+        }
+
+        .bank-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .bank-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .bank-label {
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .bank-value {
+            color: #1e293b;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copy-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .instructions {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .instructions h4 {
+            color: #92400e;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .instructions ol {
+            color: #92400e;
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        .countdown {
+            background: #fecaca;
+            border: 1px solid #ef4444;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .countdown-title {
+            color: #dc2626;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .countdown-timer {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #dc2626;
+            font-family: 'Courier New', monospace;
+        }
+
+        .countdown-subtitle {
+            color: #7f1d1d;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .upload-section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: #2563eb;
+            background: #f8fafc;
+        }
+
+        .upload-area.dragover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #9ca3af;
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            color: #4b5563;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .upload-subtitle {
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .uploaded-file {
+            background: #f0fdf4;
+            border: 1px solid #10b981;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .uploaded-file.show {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-icon {
+            color: #10b981;
+            font-size: 1.2rem;
+        }
+
+        .file-name {
+            color: #166534;
+            font-weight: 500;
+        }
+
+        .remove-file {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-outline:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .contact-info {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .contact-title {
+            color: #1e293b;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #4b5563;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .confirmation-card {
+                padding: 25px;
+            }
+            
+            .payment-info {
+                padding: 20px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .bank-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .bank-value {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Konfirmasi Pembayaran</h1>
+        <p>Booking #TM2024-0156 - Villa Cemara Tawangmangu</p>
+    </div>
+
+    <div class="container">
+        <div class="confirmation-card">
+            <div class="success-icon">✓</div>
+            <h2 class="confirmation-title">Booking Berhasil Dikonfirmasi!</h2>
+            <p class="confirmation-subtitle">
+                Silakan lakukan pembayaran DP sesuai instruksi di bawah untuk mengamankan reservasi Anda
+            </p>
+        </div>
+
+        <div class="countdown">
+            <div class="countdown-title">⏰ Batas Waktu Pembayaran</div>
+            <div class="countdown-timer" id="countdown">23:47:32</div>
+            <div class="countdown-subtitle">Pembayaran harus diselesaikan sebelum batas waktu berakhir</div>
+        </div>
+
+        <div class="payment-info">
+            <div class="info-section">
+                <div class="info-title">Detail Reservasi</div>
+                <div class="info-row">
+                    <span class="info-label">Nama Pemesan</span>
+                    <span class="info-value">Rini Darmawan</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Check-in</span>
+                    <span class="info-value">25 Agustus 2024</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Check-out</span>
+                    <span class="info-value">28 Agustus 2024</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Kamar</span>
+                    <span class="info-value">Villa Keluarga Deluxe</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Jumlah Tamu</span>
+                    <span class="info-value">5 Orang (2 Dewasa, 3 Anak)</span>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">Rincian Pembayaran</div>
+                <div class="info-row">
+                    <span class="info-label">Total Tagihan</span>
+                    <span class="info-value">Rp 2.337.500</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">DP 50% (Sekarang)</span>
+                    <span class="info-value">Rp 1.168.750</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Sisa Pembayaran (Check-out)</span>
+                    <span class="info-value">Rp 1.168.750</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-method-selected">
+            <div class="method-header">
+                <div class="method-icon">🏦</div>
+                <div class="method-info">
+                    <h3>Transfer Bank - BCA</h3>
+                    <p>Pembayaran melalui transfer bank BCA</p>
+                </div>
+            </div>
+            
+            <div class="bank-details">
+                <div class="bank-item">
+                    <span class="bank-label">Bank</span>
+                    <div class="bank-value">
+                        BCA (Bank Central Asia)
+                    </div>
+                </div>
+                <div class="bank-item">
+                    <span class="bank-label">Nomor Rekening</span>
+                    <div class="bank-value">
+                        1234567890
+                        <button class="copy-btn" onclick="copyText('1234567890')">Copy</button>
+                    </div>
+                </div>
+                <div class="bank-item">
+                    <span class="bank-label">Atas Nama</span>
+                    <div class="bank-value">PT. Villa Cemara Tawangmangu</div>
+                </div>
+                <div class="bank-item">
+                    <span class="bank-label">Jumlah Transfer</span>
+                    <div class="bank-value">
+                        Rp 1.168.750
+                        <button class="copy-btn" onclick="copyText('1168750')">Copy</button>
+                    </div>
+                </div>
+                <div class="bank-item">
+                    <span class="bank-label">Kode Unik</span>
+                    <div class="bank-value">
+                        TM0156
+                        <button class="copy-btn" onclick="copyText('TM0156')">Copy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h4>📋 Petunjuk Pembayaran</h4>
+            <ol>
+                <li>Transfer sesuai <strong>jumlah EXACT</strong> (Rp 1.168.750) ke rekening di atas</li>
+                <li>Sertakan kode booking <strong>TM0156</strong> sebagai berita acara</li>
+                <li>Simpan bukti transfer untuk konfirmasi</li>
+                <li>Upload bukti transfer di form di bawah</li>
+                <li>Konfirmasi pembayaran akan diproses dalam 1-24 jam</li>
+                <li>Anda akan menerima email konfirmasi setelah pembayaran terverifikasi</li>
+            </ol>
+        </div>
+
+        <div class="upload-section">
+            <div class="info-title">Upload Bukti Transfer</div>
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()" ondrop="dropHandler(event);" ondragover="dragOverHandler(event);" ondragenter="dragEnterHandler(event);" ondragleave="dragLeaveHandler(event);">
+                <div class="upload-icon">📤</div>
+                <div class="upload-text">Klik atau drag & drop bukti transfer</div>
+                <div class="upload-subtitle">Format: JPG, PNG, PDF (Max 5MB)</div>
+            </div>
+            <input type="file" id="fileInput" class="file-input" accept=".jpg,.jpeg,.png,.pdf" onchange="handleFileSelect(event)">
+            <div class="uploaded-file" id="uploadedFile">
+                <div class="file-info">
+                    <span class="file-icon">📄</span>
+                    <span class="file-name" id="fileName"></span>
+                </div>
+                <button class="remove-file" onclick="removeFile()">Hapus</button>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="pembayaran3.html" class="btn btn-primary" onclick="confirmPayment()">Konfirmasi Pembayaran</a>
+
+            <button class="btn btn-outline" onclick="saveForLater()">Simpan & Lanjutkan Nanti</button>
+        </div>
+
+        <div class="contact-info">
+            <div class="contact-title">Butuh Bantuan?</div>
+            <div class="contact-item">
+                <span>📞</span>
+                <span>WhatsApp: +62 271-123-4567</span>
+            </div>
+            <div class="contact-item">
+                <span>📧</span>
+                <span>Email: cs@villacemara.com</span>
+            </div>
+            <div class="contact-item">
+                <span>🕐</span>
+                <span>Customer Service: 24/7</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        function startCountdown() {
+            let hours = 23, minutes = 47, seconds = 32;
+            
+            const timer = setInterval(() => {
+                if (seconds > 0) {
+                    seconds--;
+                } else if (minutes > 0) {
+                    minutes--;
+                    seconds = 59;
+                } else if (hours > 0) {
+                    hours--;
+                    minutes = 59;
+                    seconds = 59;
+                } else {
+                    clearInterval(timer);
+                    alert('Waktu pembayaran telah habis. Booking akan dibatalkan otomatis.');
+                    return;
+                }
+                
+                const display = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                document.getElementById('countdown').textContent = display;
+            }, 1000);
+        }
+
+        // Copy text function
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                // Create temporary notification
+                const notification = document.createElement('div');
+                notification.textContent = 'Berhasil disalin!';
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: #10b981;
+                    color: white;
+                    padding: 10px 20px;
+                    border-radius: 6px;
+                    z-index: 1000;
+                    font-weight: 500;
+                `;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 2000);
+            });
+        }
+
+        // File upload handlers
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                displayUploadedFile(file);
+            }
+        }
+
+        function displayUploadedFile(file) {
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('uploadedFile').classList.add('show');
+            
+            // Change upload area appearance
+            const uploadArea = document.querySelector('.upload-area');
+            uploadArea.style.background = '#f0fdf4';
+            uploadArea.style.borderColor = '#10b981';
+            uploadArea.innerHTML = `
+                <div style="color: #10b981; font-size: 2rem; margin-bottom: 10px;">✓</div>
+                <div style="color: #166534; font-weight: 500;">File berhasil diupload</div>
+                <div style="color: #16a34a; font-size: 0.9rem;">Klik untuk mengganti file</div>
+            `;
+        }
+
+        function removeFile() {
+            document.getElementById('fileInput').value = '';
+            document.getElementById('uploadedFile').classList.remove('show');
+            
+            // Reset upload area
+            const uploadArea = document.querySelector('.upload-area');
+            uploadArea.style.background = '';
+            uploadArea.style.borderColor = '#d1d5db';
+            uploadArea.innerHTML = `
+                <div class="upload-icon">📤</div>
+                <div class="upload-text">Klik atau drag & drop bukti transfer</div>
+                <div class="upload-subtitle">Format: JPG, PNG, PDF (Max 5MB)</div>
+            `;
+        }
+
+        // Drag and drop handlers
+        function dragOverHandler(ev) {
+            ev.preventDefault();
+            ev.currentTarget.classList.add('dragover');
+        }
+
+        function dragEnterHandler(ev) {
+            ev.preventDefault();
+        }
+
+        function dragLeaveHandler(ev) {
+            ev.currentTarget.classList.remove('dragover');
+        }
+
+        function dropHandler(ev) {
+            ev.preventDefault();
+            ev.currentTarget.classList.remove('dragover');
+            
+            const files = ev.dataTransfer.files;
+            if (files.length > 0) {
+                displayUploadedFile(files[0]);
+            }
+        }
+
+        // Action buttons
+        function confirmPayment() {
+            const uploadedFile = document.getElementById('uploadedFile');
+            if (!uploadedFile.classList.contains('show')) {
+                alert('Silakan upload bukti transfer terlebih dahulu.');
+                return;
+            }
+            
+            const confirmation = confirm('Apakah Anda yakin ingin mengkonfirmasi pembayaran ini?\n\nBukti transfer akan dikirim ke tim verifikasi kami.');
+            if (confirmation) {
+                alert('Bukti pembayaran berhasil dikirim!\n\nTim kami akan memverifikasi pembayaran dalam 1-24 jam. Anda akan menerima email konfirmasi setelah pembayaran terverifikasi.');
+                
+                // Simulate redirect
+                setTimeout(() => {
+                    alert('Mengarahkan ke halaman status booking...');
+                }, 2000);
+            }
+        }
+
+        function saveForLater() {
+            const saved = confirm('Ingin menyimpan progress dan melanjutkan nanti?\n\nLink pembayaran akan dikirim ke email Anda.');
+            if (saved) {
+                alert('Progress telah disimpan.\n\nLink pembayaran telah dikirim ke rini.darmawan@email.com');
+            }
+        }
+
+        // Start countdown when page loads
+        window.onload = function() {
+            startCountdown();
+        };
+    </script>
+</body>
+</html>
